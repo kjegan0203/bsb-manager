@@ -1,0 +1,73 @@
+<div class="config-container fade-in">
+    <p-toast></p-toast>
+    <p-confirmDialog [style]="{width: '450px'}"></p-confirmDialog>
+
+    <div class="page-header">
+        <div>
+            <h1>Project Configuration</h1>
+            <p>Manage the master list of projects available in the dropdowns.</p>
+        </div>
+        <button pButton label="Add Project" icon="pi pi-plus" (click)="openNew()"></button>
+    </div>
+
+    <div class="glass-panel table-wrapper">
+        <p-table [value]="projects" [rowHover]="true" responsiveLayout="scroll">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th style="width: 15%">Code</th>
+                    <th style="width: 30%">Project Name</th>
+                    <th style="width: 35%">Description</th>
+                    <th style="width: 10%">Status</th>
+                    <th style="width: 10%">Actions</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-proj>
+                <tr>
+                    <td><span class="code-badge">{{ proj.code }}</span></td>
+                    <td class="font-bold">{{ proj.name }}</td>
+                    <td class="text-muted">{{ proj.description }}</td>
+                    <td>
+                        <p-tag [value]="proj.status" [severity]="getSeverity(proj.status)"></p-tag>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <button pButton icon="pi pi-pencil" class="p-button-text p-button-rounded p-button-sm" (click)="editProject(proj)"></button>
+                            <button pButton icon="pi pi-trash" class="p-button-text p-button-rounded p-button-danger p-button-sm" (click)="deleteProject(proj)"></button>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+
+    <p-dialog [(visible)]="projectDialog" [header]="dialogHeader" [modal]="true" [style]="{width: '500px'}" styleClass="p-fluid">
+        <div class="form-grid">
+            <div class="field">
+                <label>Project Name</label>
+                <input pInputText [(ngModel)]="project.name" required autofocus />
+            </div>
+
+            <div class="row">
+                <div class="col">
+                    <label>Project Code (Key)</label>
+                    <input pInputText [(ngModel)]="project.code" placeholder="e.g. BSB" />
+                    <small>Used for Jira references</small>
+                </div>
+                <div class="col">
+                    <label>Status</label>
+                    <p-select [options]="statuses" [(ngModel)]="project.status" optionLabel="label" optionValue="value"></p-select>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Description</label>
+                <textarea pInputTextarea [(ngModel)]="project.description" rows="3"></textarea>
+            </div>
+        </div>
+
+        <ng-template pTemplate="footer">
+            <button pButton label="Cancel" icon="pi pi-times" class="p-button-text" (click)="projectDialog = false"></button>
+            <button pButton label="Save" icon="pi pi-check" (click)="saveProject()"></button>
+        </ng-template>
+    </p-dialog>
+</div>

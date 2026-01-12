@@ -1,0 +1,154 @@
+/* --- GLOBAL LAYOUT --- */
+.layout-wrapper {
+    position: relative;
+    display: flex;
+    height: 100vh;
+    background-color: var(--bg-body);
+    background-image: var(--bg-gradient);
+    overflow: hidden;
+    gap: 1.5rem;
+    padding: 1.5rem; /* The "Floating" gap on Desktop */
+}
+
+/* Background Blobs for that "Premium" feel */
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 0;
+    opacity: 0.5;
+}
+.blob-1 { width: 300px; height: 300px; background: #818cf8; top: -10%; left: -10%; }
+.blob-2 { width: 400px; height: 400px; background: #f472b6; bottom: -10%; right: -10%; }
+
+/* --- SHARED GLASS PANEL STYLE --- */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+    border-radius: 24px;
+    z-index: 10;
+}
+
+/* --- DESKTOP SIDEBAR --- */
+.desktop-floating-sidebar {
+    width: 280px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- MAIN CONTENT --- */
+.main-content-card {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+.scroll-container {
+    height: 100%;
+    overflow-y: auto;
+    padding: 2rem;
+    scroll-behavior: smooth;
+}
+
+/* --- NAV CONTENT STYLING --- */
+.nav-inner { padding: 2rem 1.5rem; height: 100%; display: flex; flex-direction: column; }
+
+.nav-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 2.5rem; }
+.logo-box {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    color: white; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+.brand-text { font-size: 1.2rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.5px; }
+
+.nav-list { display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+.nav-category { 
+    font-size: 0.75rem; text-transform: uppercase; color: var(--text-secondary); 
+    font-weight: 700; margin: 1.5rem 0 0.5rem 0.5rem; letter-spacing: 0.5px;
+}
+.nav-category:first-child { margin-top: 0; }
+
+.nav-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 1rem; border-radius: 14px;
+    color: var(--text-secondary); text-decoration: none; font-weight: 500;
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.nav-item i { font-size: 1.1rem; }
+
+.nav-item:hover { background: rgba(255,255,255,0.6); color: var(--primary-color); transform: translateX(5px); }
+
+.active-glass {
+    background: white;
+    color: var(--primary-color);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    font-weight: 600;
+}
+
+/* Footer */
+.nav-footer {
+    margin-top: auto;
+    background: rgba(255,255,255,0.5);
+    padding: 0.75rem; border-radius: 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    border: 1px solid rgba(255,255,255,0.6);
+}
+.user-bubble { display: flex; align-items: center; gap: 10px; }
+:host ::ng-deep .mini-avatar { width: 36px; height: 36px; background: #e0e7ff; color: #4338ca; }
+.user-text { display: flex; flex-direction: column; }
+.u-name { font-size: 0.9rem; font-weight: 700; color: var(--text-main); }
+.u-role { font-size: 0.7rem; color: var(--text-secondary); }
+
+.logout-btn {
+    width: 36px; height: 36px; border: none; background: transparent;
+    color: #ef4444; border-radius: 10px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+}
+.logout-btn:hover { background: #fee2e2; }
+
+
+/* --- MOBILE RESPONSIVENESS FIXES --- */
+.mobile-glass-header { display: none; }
+
+@media screen and (max-width: 992px) {
+    .layout-wrapper {
+        flex-direction: column;
+        padding: 0; /* REMOVE PADDING ON MOBILE -> Full Screen */
+        gap: 0;
+    }
+
+    /* 1. Hide Desktop Sidebar */
+    .desktop-floating-sidebar { display: none !important; }
+
+    /* 2. Show Mobile Header */
+    .mobile-glass-header {
+        display: flex;
+        justify-content: space-between; align-items: center;
+        height: 70px; padding: 0 1.5rem;
+        position: sticky; top: 0; z-index: 100;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .mobile-brand { display: flex; align-items: center; gap: 0.75rem; font-weight: 700; font-size: 1.1rem; color: var(--text-main); }
+    .glass-icon-btn { color: var(--text-main); background: transparent; border: none; }
+
+    /* 3. Expand Main Content to Full Screen */
+    .main-content-card {
+        border-radius: 0; /* Remove corners on mobile */
+        border: none;
+        background: transparent; /* Remove card bg on mobile */
+        box-shadow: none;
+    }
+    
+    .scroll-container {
+        padding: 1.5rem; /* Smaller padding for phone screens */
+    }
+}

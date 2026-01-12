@@ -1,0 +1,59 @@
+.config-container {
+    max-width: 1000px; /* Narrower since it's just config */
+    margin: 0 auto;
+    display: flex; flex-direction: column; gap: 2rem;
+}
+
+/* Header */
+.page-header {
+    display: flex; justify-content: space-between; align-items: center;
+}
+.page-header h1 { margin: 0; font-size: 1.8rem; font-weight: 700; color: var(--text-main); }
+.page-header p { margin: 0.25rem 0 0; color: var(--text-muted); }
+
+/* Table Styling */
+.table-wrapper { padding: 0.5rem; overflow: hidden; }
+
+:host ::ng-deep .p-datatable .p-datatable-header,
+:host ::ng-deep .p-datatable .p-datatable-thead > tr > th {
+    background: transparent !important;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+:host ::ng-deep .p-datatable .p-datatable-tbody > tr > td {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    color: var(--text-main);
+    vertical-align: middle;
+}
+
+/* Data Cells */
+.code-badge {
+    font-family: monospace;
+    font-weight: 700;
+    background: #f1f5f9;
+    padding: 4px 8px;
+    border-radius: 6px;
+    color: var(--text-main);
+    font-size: 0.9rem;
+}
+
+.font-bold { font-weight: 600; }
+.text-muted { color: var(--text-muted); font-size: 0.9rem; }
+
+.action-buttons { display: flex; gap: 0.5rem; }
+
+/* Dialog Form */
+.form-grid { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1rem; }
+.field label { display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--text-muted); }
+small { color: var(--text-muted); font-size: 0.8rem; }
+.row { display: flex; gap: 1rem; }
+.col { flex: 1; }
+
+.fade-in { animation: fadeIn 0.4s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; } }

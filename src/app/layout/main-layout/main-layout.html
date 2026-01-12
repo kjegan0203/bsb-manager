@@ -1,0 +1,74 @@
+<div class="layout-wrapper">
+    
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <header class="mobile-glass-header">
+        <div class="mobile-brand">
+            <i class="pi pi-box" style="color: var(--primary-color); font-size: 1.2rem;"></i>
+            <span>BSB Manager</span>
+        </div>
+        <button pButton pRipple icon="pi pi-bars" class="glass-icon-btn" (click)="mobileDrawerVisible = true"></button>
+    </header>
+
+    <aside class="desktop-floating-sidebar glass-panel">
+        <ng-container *ngTemplateOutlet="navContent"></ng-container>
+    </aside>
+
+    <p-drawer [(visible)]="mobileDrawerVisible" styleClass="glass-drawer" [modal]="true">
+        <ng-container *ngTemplateOutlet="navContent"></ng-container>
+    </p-drawer>
+
+    <ng-template #navContent>
+        <div class="nav-inner">
+            <div class="nav-brand">
+                <div class="logo-box">
+                    <i class="pi pi-box"></i>
+                </div>
+                <span class="brand-text">BSB Manager</span>
+            </div>
+
+            <nav class="nav-list">
+                <span class="nav-category">Main</span>
+                <a routerLink="/dashboard" routerLinkActive="active-glass" class="nav-item" (click)="mobileDrawerVisible=false" pRipple>
+                    <i class="pi pi-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+                
+                <span class="nav-category">Workspace</span>
+                <a routerLink="/tracker" routerLinkActive="active-glass" class="nav-item" (click)="mobileDrawerVisible=false" pRipple>
+                    <i class="pi pi-list-check"></i>
+                    <span>Daily Scrum</span>
+                </a>
+                <a routerLink="/projects" routerLinkActive="active-glass" class="nav-item" (click)="mobileDrawerVisible=false" pRipple>
+                    <i class="pi pi-folder"></i>
+                    <span>Projects</span>
+                </a>
+                <a routerLink="/users" routerLinkActive="active-glass" class="nav-item" (click)="mobileDrawerVisible=false" pRipple>
+                    <i class="pi pi-users"></i>
+                    <span>Team</span>
+                </a>
+            </nav>
+
+            <div class="nav-footer">
+                <div class="user-bubble">
+                    <p-avatar icon="pi pi-user" shape="circle" styleClass="mini-avatar"></p-avatar>
+                    <div class="user-text">
+                        <span class="u-name">{{ name.split(' ')[0] }}</span>
+                        <span class="u-role">Scrum Master</span>
+                    </div>
+                </div>
+                <button class="logout-btn" (click)="logout()">
+                    <i class="pi pi-power-off"></i>
+                </button>
+            </div>
+        </div>
+    </ng-template>
+
+    <main class="main-content-card glass-panel">
+        <div class="scroll-container">
+            <router-outlet></router-outlet>
+        </div>
+    </main>
+
+</div>

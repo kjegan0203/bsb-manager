@@ -1,0 +1,75 @@
+<div class="dashboard-container fade-in">
+    
+    <div class="welcome-header">
+        <h1>Dashboard</h1>
+        <p>{{ today | date:'fullDate' }}</p>
+    </div>
+
+    <div class="stats-grid">
+        
+        <div class="glass-panel stat-card">
+            <div class="icon-wrap blue">
+                <i class="pi pi-list"></i>
+            </div>
+            <div class="stat-info">
+                <span class="label">Total Tasks Today</span>
+                <span class="value">{{ totalTasks }}</span>
+            </div>
+        </div>
+
+        <div class="glass-panel stat-card">
+            <div class="icon-wrap green">
+                <i class="pi pi-check-circle"></i>
+            </div>
+            <div class="stat-info">
+                <span class="label">Completed</span>
+                <span class="value">{{ completedTasks }}</span>
+            </div>
+        </div>
+
+        <div class="glass-panel stat-card">
+            <div class="icon-wrap red">
+                <i class="pi pi-ban"></i>
+            </div>
+            <div class="stat-info">
+                <span class="label">Blocked</span>
+                <span class="value">{{ blockedTasks }}</span>
+            </div>
+            <span *ngIf="blockedTasks > 0" class="trend negative">Action Needed</span>
+        </div>
+
+    </div>
+
+    <div class="glass-panel content-card">
+        <div class="card-header">
+            <h3>Task Summary of Today</h3>
+        </div>
+        
+        <p-table [value]="todaysTasks" responsiveLayout="scroll" styleClass="p-datatable-sm">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th style="width: 30%">Team Member</th>
+                    <th style="width: 40%">Task</th>
+                    <th style="width: 15%">Status</th>
+                    <th style="width: 15%">Time</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-item>
+                <tr>
+                    <td>
+                        <div class="user-cell">
+                            <p-avatar icon="pi pi-user" shape="circle" styleClass="mini-avatar"></p-avatar>
+                            <span class="user-name">{{ item.user }}</span>
+                        </div>
+                    </td>
+                    <td>{{ item.task }}</td>
+                    <td>
+                        <p-tag [value]="item.status" [severity]="getSeverity(item.status)"></p-tag>
+                    </td>
+                    <td class="time-text">{{ item.time }}</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+
+</div>

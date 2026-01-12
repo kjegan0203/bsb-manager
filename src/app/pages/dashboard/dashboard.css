@@ -1,0 +1,80 @@
+.dashboard-container { 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 2rem; 
+}
+
+/* Header */
+.welcome-header h1 { margin: 0; font-size: 1.8rem; font-weight: 700; color: var(--text-main); }
+.welcome-header p { margin: 0.25rem 0 0; color: var(--text-muted); }
+
+/* Stats Grid */
+.stats-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+    gap: 1.5rem; 
+}
+
+.stat-card {
+    padding: 1.5rem; 
+    display: flex; 
+    align-items: center; 
+    gap: 1.5rem; 
+    position: relative;
+    transition: transform 0.2s;
+}
+.stat-card:hover { transform: translateY(-4px); }
+
+.icon-wrap {
+    width: 50px; height: 50px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+}
+.blue { background: #e0f2fe; color: #0284c7; }
+.green { background: #dcfce7; color: #166534; }
+.red { background: #fee2e2; color: #dc2626; }
+
+.stat-info { display: flex; flex-direction: column; }
+.stat-info .label { color: var(--text-muted); font-size: 0.9rem; font-weight: 500; }
+.stat-info .value { color: var(--text-main); font-size: 2rem; font-weight: 800; line-height: 1.2; }
+
+.trend.negative { 
+    position: absolute; top: 1.5rem; right: 1.5rem; 
+    color: #ef4444; background: #fee2e2; 
+    padding: 4px 8px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; 
+}
+
+/* Content Card */
+.content-card { padding: 0.5rem; overflow: hidden; }
+.card-header { padding: 1.5rem 1.5rem 0.5rem; }
+.card-header h3 { margin: 0; font-size: 1.2rem; }
+
+/* Table Styling Overrides */
+:host ::ng-deep .p-datatable .p-datatable-header,
+:host ::ng-deep .p-datatable .p-datatable-thead > tr > th {
+    background: transparent !important;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+:host ::ng-deep .p-datatable .p-datatable-tbody > tr > td {
+    background: transparent !important;
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    color: var(--text-main);
+}
+
+.user-cell { display: flex; align-items: center; gap: 10px; }
+.user-name { font-weight: 600; font-size: 0.95rem; }
+.time-text { font-family: monospace; font-size: 1rem; color: var(--text-muted); }
+
+:host ::ng-deep .mini-avatar { width: 32px; height: 32px; background: #f1f5f9; color: var(--text-muted); }
+
+/* Animation */
+.fade-in { animation: fadeIn 0.5s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; } }

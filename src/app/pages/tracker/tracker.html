@@ -1,0 +1,146 @@
+<div class="tracker-container fade-in">
+    <p-toast></p-toast>
+
+    <div class="team-sidebar glass-panel">
+        <div class="sidebar-header">
+            <h3>Team Members</h3>
+        </div>
+        <div class="member-list">
+            <div *ngFor="let member of teamMembers" 
+                 class="member-card" 
+                 [class.active]="selectedUser?.id === member.id"
+                 (click)="selectUser(member)">
+                
+                <p-avatar icon="pi pi-user" shape="circle" styleClass="member-avatar"></p-avatar>
+                <div class="member-info">
+                    <span class="m-name">{{ member.name }}</span>
+                    <span class="m-role">{{ member.role }}</span>
+                </div>
+                <i class="pi pi-chevron-right arrow-icon"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="task-workspace glass-panel" *ngIf="selectedUser; else emptyState">
+        
+        <div class="workspace-header">
+            <div class="header-info">
+                <h2>{{ selectedUser.name }}</h2>
+                <div class="header-meta">
+                    <span class="role-badge">{{ selectedUser.role }}</span>
+                    <span class="date-text">{{ todayStr | date:'fullDate' }}</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="mini-stat">
+                    <span class="label">Total Hours</span>
+                    <span class="val">{{ calculateTotalHours() }}h</span>
+                </div>
+                <button pButton label="Save Log" icon="pi pi-check" (click)="saveAll()" [disabled]="newEntries.length === 0"></button>
+            </div>
+        </div>
+
+        <div class="scroll-area">
+            
+            <div class="section-block" *ngIf="previousTasks.length > 0">
+                <h4 class="section-title text-orange">
+                    <i class="pi pi-history"></i> Pending from Yesterday
+                </h4>
+                <div class="pending-grid">
+                    <div *ngFor="let task of previousTasks" class="pending-card">
+                        <div class="p-left">
+                            <span class="jira-badge" *ngIf="task.jiraId">{{ task.jiraId }}</span>
+                            <span class="desc">{{ task.description }}</span>
+                        </div>
+                        <button pButton icon="pi pi-arrow-down" label="Copy" class="p-button-outlined p-button-sm" (click)="copyOver(task)"></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-block">
+                <h4 class="section-title"><i class="pi pi-pen-to-square"></i> Log Work</h4>
+                
+                <div class="entries-list">
+                    <div *ngFor="let entry of newEntries; let i = index" class="task-entry-card fade-in">
+                        
+                        <div class="card-row top-row">
+                            <div class="field-group project-select">
+                                <label>Project</label>
+                                <p-select [options]="projects" [(ngModel)]="entry.project" optionLabel="label" optionValue="value" styleClass="w-full"></p-select>
+                            </div>
+                            
+                            <div class="field-group jira-input">
+                                <label>Jira ID</label>
+                                <div class="p-input-icon-right w-full">
+                                    <input pInputText [(ngModel)]="entry.jiraId" (blur)="checkHistory(entry)" placeholder="BSB-101" class="w-full" />
+                                    <i *ngIf="entry.historyStats" class="pi pi-info-circle text-blue" 
+                                       [pTooltip]="getHistoryTooltip(entry.historyStats)" tooltipPosition="left">
+                                    </i>
+                                </div>
+                            </div>
+
+                            <div class="field-group status-select">
+                                <label>Status</label>
+                                <p-select [options]="statuses" [(ngModel)]="entry.status" styleClass="w-full"></p-select>
+                            </div>
+                        </div>
+
+                        <div class="card-row">
+                            <div class="field-group w-full">
+                                <label>Task Description</label>
+                                <input pInputText [(ngModel)]="entry.description" placeholder="What are you working on?" class="w-full" />
+                            </div>
+                        </div>
+
+                        <div class="card-row bottom-row">
+                            <div class="field-group small-field">
+                                <label>Hours</label>
+                                <input pInputText type="number" [(ngModel)]="entry.timeSpent" class="w-full" min="0" />
+                            </div>
+
+                            <div class="field-group date-field">
+                                <label>Target Date</label>
+                                <p-datepicker [(ngModel)]="entry.targetDate" styleClass="w-full" appendTo="body"></p-datepicker>
+                            </div>
+
+                            <div class="actions-group">
+                                <button pButton icon="pi pi-trash" class="p-button-text p-button-danger" (click)="removeRow(i)"></button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <button pButton label="+ Add Another Task" class="add-btn p-button-outlined p-button-secondary w-full" (click)="addNewRow()"></button>
+                </div>
+            </div>
+
+            <div class="section-block" *ngIf="todaysTasks.length > 0">
+                <h4 class="section-title text-green"><i class="pi pi-check-circle"></i> Logged Today</h4>
+                <div class="saved-list">
+                    <div *ngFor="let t of todaysTasks" class="saved-item">
+                        <div class="s-main">
+                            <span class="s-desc">{{ t.description }}</span>
+                            <span *ngIf="t.jiraId" class="jira-tag-small">{{ t.jiraId }}</span>
+                        </div>
+                        <div class="s-meta">
+                            <p-tag [value]="t.status" [severity]="getSeverity(t.status)"></p-tag>
+                            <span class="s-time">{{ t.timeSpent }}h</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <ng-template #emptyState>
+        <div class="empty-placeholder">
+            <div class="empty-icon">
+                <i class="pi pi-users"></i>
+            </div>
+            <h3>Select a Team Member</h3>
+            <p>Click on a name from the left sidebar to start logging tasks.</p>
+        </div>
+    </ng-template>
+
+</div>
