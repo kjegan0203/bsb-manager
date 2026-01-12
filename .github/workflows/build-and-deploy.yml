@@ -17,6 +17,9 @@ jobs:
         with:
           node-version: "24"
 
+      - name: Install Annimations
+        run: npm install @angular/animations --legacy-peer-deps
+
       - name: Install dependencies
         run: npm install --legacy-peer-deps
 
