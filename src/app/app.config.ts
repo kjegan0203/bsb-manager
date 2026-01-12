@@ -31,7 +31,7 @@ export function MSALInstanceFactory(): IPublicClientApplication {
     auth: {
       clientId: '117f5971-7418-49ad-84a6-d114fd4b2c83',
       authority: 'https://login.microsoftonline.com/d581dd21-bd44-44e6-8cfa-faa900f2c0e9',
-      redirectUri: 'http://localhost:4200'
+      redirectUri: window.location.origin
     },
     cache: {
       cacheLocation: BrowserCacheLocation.LocalStorage,
