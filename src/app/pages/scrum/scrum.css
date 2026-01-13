@@ -1,0 +1,121 @@
+:host {
+    display: block;
+    /* max-width: 800px; */
+    margin: 20px auto;
+    font-family: 'Inter', sans-serif;
+    padding: 0 10px;
+}
+
+/* --- CARDS (Glass Effect) --- */
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.glass-shadow {
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* --- HEADER CARD --- */
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.team-avatars { display: flex; gap: -5px; }
+.avatar-wrapper { position: relative; cursor: pointer; border: 2px solid white; border-radius: 50%; transition: transform 0.2s; }
+.avatar-wrapper:hover { transform: translateY(-3px); z-index: 5; }
+.avatar-wrapper.active { transform: scale(1.15); z-index: 10; border-color: #4f46e5; }
+.status-dot { position: absolute; bottom: 0; right: 0; width: 10px; height: 10px; background: #22c55e; border: 1px solid white; border-radius: 50%; }
+
+.header-info { text-align: right; }
+.header-info h3 { margin: 0 0 5px 0; font-size: 1.1rem; color: #1e293b; }
+.date-controls { display: flex; align-items: center; justify-content: flex-end; gap: 5px; color: #64748b; font-size: 0.9rem; }
+
+/* --- TASK LIST --- */
+.task-list { padding-bottom: 10px; }
+.empty-state { text-align: center; color: #94a3b8; padding: 20px; font-style: italic; }
+
+.sc-task-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px; background: #f8fafc;
+    border: 1px solid #e2e8f0; border-radius: 10px;
+    margin-bottom: 10px; transition: all 0.2s;
+}
+.sc-task-item.clickable { cursor: pointer; }
+.sc-task-item.clickable:hover { transform: translateX(3px); background: #f1f5f9; }
+
+/* Edit Highlight */
+.sc-task-item.editing {
+    border: 1px solid #4f46e5; background: #eef2ff;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+.sc-task-item.completed { opacity: 0.6; }
+.sc-task-item.completed .sc-desc { text-decoration: line-through; color: #94a3b8; }
+
+.check-circle {
+    width: 22px; height: 22px; border: 2px solid #cbd5e1; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+}
+.check-circle.checked { background: #22c55e; border-color: #22c55e; color: white; }
+
+.sc-content { flex: 1; }
+.sc-desc { display: block; font-weight: 500; color: #334155; margin-bottom: 3px; }
+.sc-meta { font-size: 0.75rem; color: #64748b; display: flex; gap: 10px; }
+.sc-hrs { background: #e2e8f0; padding: 2px 8px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; color: #475569; }
+
+/* --- FORM LAYOUT (CSS GRID - THE FIX) --- */
+.form-wrapper {
+    margin-top: 10px; padding: 20px;
+    border-top: 1px dashed #e2e8f0;
+    transition: background 0.3s;
+    border-radius: 0 0 16px 16px;
+}
+
+.form-wrapper.edit-mode-wrapper {
+    background: #fdf2f8; /* Subtle pink/red tint for edit mode */
+    border: 1px solid #ec4899;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+.edit-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.edit-badge { font-size: 0.75rem; font-weight: bold; color: #ec4899; text-transform: uppercase; letter-spacing: 1px; }
+
+/* GRID SYSTEM */
+.add-grid {
+    display: grid;
+    /* Project(2) | Desc(3) | Hrs(1) | Date(2) | SP(1) | Actions(Auto) */
+    grid-template-columns: 2fr 3fr 1fr 2fr 1fr auto; 
+    gap: 10px;
+    align-items: center;
+}
+
+/* Helpers */
+.w-full { width: 100%; }
+:host ::ng-deep .glass-input { border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px; width: 100%; }
+:host ::ng-deep .glass-dropdown { width: 100%; border-radius: 8px; }
+
+/* --- MOBILE BREAKPOINT --- */
+@media (max-width: 768px) {
+    .header-content { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .header-info { text-align: left; width: 100%; display: flex; justify-content: space-between; align-items: center; }
+    
+    /* Stack form inputs on mobile */
+    .add-grid {
+        grid-template-columns: 1fr 1fr; /* 2 Columns */
+    }
+    
+    /* Specific positioning for mobile stacking */
+    .g-col.project { grid-column: 1 / -1; } /* Full width */
+    .g-col.desc    { grid-column: 1 / -1; } /* Full width */
+    .g-col.date    { grid-column: 1 / -1; } /* Full width */
+    .g-col.actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 10px; }
+}

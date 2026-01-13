@@ -1,0 +1,105 @@
+
+  <div class="app-header">
+    <h2 class="page-title">Daily Scrum</h2>
+  </div>
+
+<div class="card header-card glass-shadow" @fadeIn>
+    <div class="header-content">
+        <div class="team-avatars">
+            <div *ngFor="let m of team; let i = index" 
+                 class="avatar-wrapper"
+                 [class.active]="i === selectedUserIndex"
+                 (click)="selectMember(i)">
+                <p-avatar 
+                    [label]="m.initials" 
+                    shape="circle" 
+                    [style]="{'background-color': m.color, 'color': '#ffffff'}"
+                    styleClass="cursor-pointer">
+                </p-avatar>
+                <span class="status-dot" [class.online]="m.online"></span>
+            </div>
+        </div>
+
+        <div class="header-info">
+            <h3>{{team[selectedUserIndex].name}}'s Board</h3>
+            <div class="date-controls">
+                <button pButton icon="pi pi-angle-left" class="p-button-text p-button-sm" (click)="toggleDate(-1)"></button>
+                <span class="date-label">{{ dateOffset === 0 ? 'Today' : 'Yesterday' }}</span>
+                <button pButton icon="pi pi-angle-right" class="p-button-text p-button-sm" [disabled]="dateOffset === 0" (click)="toggleDate(1)"></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card task-card glass-shadow" @listAnimation>
+    
+    <div class="task-list">
+        <div *ngIf="currentTasks.length === 0" class="empty-state">
+            <i class="pi pi-inbox"></i> No tasks logged.
+        </div>
+
+        <div *ngFor="let t of currentTasks" 
+             class="sc-task-item clickable" 
+             [class.completed]="t.done"
+             [class.editing]="t.id === editingTaskId"
+             (click)="dateOffset === 0 ? startEdit(t) : null">
+            
+            <div class="check-circle" 
+                 [class.checked]="t.done"
+                 (click)="toggleDone(t); $event.stopPropagation()">
+                <i class="pi pi-check" *ngIf="t.done"></i>
+            </div>
+            
+            <div class="sc-content">
+                <span class="sc-desc">{{t.desc}}</span>
+                <div class="sc-meta">
+                    <span class="sc-proj"><i class="pi pi-folder"></i> {{t.project}}</span>
+                    <span class="sc-sp" *ngIf="t.sp">{{t.sp}} SP</span>
+                    <span class="sc-date" *ngIf="t.end"><i class="pi pi-calendar"></i> {{t.end | date:'MMM d'}}</span>
+                </div>
+            </div>
+            <span class="sc-hrs">{{t.hrs}}h</span>
+        </div>
+    </div>
+
+    <div *ngIf="dateOffset === 0" class="form-wrapper" [class.edit-mode-wrapper]="isEditMode">
+        
+        <div *ngIf="isEditMode" class="edit-toolbar">
+            <span class="edit-badge">Editing Mode</span>
+            <button pButton icon="pi pi-trash" class="p-button-danger p-button-text p-button-sm p-button-rounded" 
+                    pTooltip="Delete" (click)="deleteTask()"></button>
+        </div>
+
+        <div class="add-grid">
+            <div class="g-col project">
+                <p-select [options]="projects" [(ngModel)]="newProject" optionLabel="label" placeholder="Project" styleClass="glass-dropdown w-full"></p-select>
+            </div>
+
+            <div class="g-col desc">
+                <input pInputText class="glass-input w-full" [(ngModel)]="newTaskDesc" placeholder="What needs to be done?" (keyup.enter)="saveTask()">
+            </div>
+
+            <div class="g-col hrs">
+                <input pInputText type="number" class="glass-input w-full" [(ngModel)]="newHours" placeholder="Hrs">
+            </div>
+
+            <div class="g-col date">
+                <p-datepicker [(ngModel)]="newEndDate" placeholder="Due Date" styleClass="glass-calendar w-full" appendTo="body"></p-datepicker>
+            </div>
+
+            <div class="g-col sp">
+                <input pInputText type="number" class="glass-input w-full" [(ngModel)]="newStoryPoints" placeholder="SP">
+            </div>
+
+            <div class="g-col actions">
+                <ng-container *ngIf="isEditMode; else addButton">
+                    <button pButton icon="pi pi-times" class="p-button-secondary p-button-rounded" (click)="cancelEdit()"></button>
+                    <button pButton icon="pi pi-check" class="p-button-success p-button-rounded" (click)="saveTask()"></button>
+                </ng-container>
+                <ng-template #addButton>
+                    <button pButton icon="pi pi-plus" class="p-button-rounded" (click)="saveTask()"></button>
+                </ng-template>
+            </div>
+        </div>
+    </div>
+</div>

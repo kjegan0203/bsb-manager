@@ -1,74 +1,82 @@
-<div class="layout-wrapper">
+<div class="app-container">
     
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-
-    <header class="mobile-glass-header">
-        <div class="mobile-brand">
-            <i class="pi pi-box" style="color: var(--primary-color); font-size: 1.2rem;"></i>
-            <span>BSB Manager</span>
+    <header class="mobile-header">
+        <div class="mob-brand"><i class="fa-solid fa-cube"></i> BSB Manager</div>
+        
+        <div class="mob-user" (click)="op.toggle($event)">
+            {{ userInitials }}
         </div>
-        <button pButton pRipple icon="pi pi-bars" class="glass-icon-btn" (click)="mobileDrawerVisible = true"></button>
+        
+        <p-popover #op>
+            <div class="mobile-profile-popup">
+                <div class="popup-email">{{ userEmail }}</div>
+                <p-button 
+                    label="Sign Out" 
+                    icon="pi pi-sign-out" 
+                    severity="danger" 
+                    [text]="true" 
+                    size="small"
+                    (onClick)="logout()">
+                </p-button>
+            </div>
+        </p-popover>
     </header>
 
-    <aside class="desktop-floating-sidebar glass-panel">
-        <ng-container *ngTemplateOutlet="navContent"></ng-container>
+    <aside class="sidebar">
+        <div class="brand"><i class="fa-solid fa-cube"></i> BSB Manager</div>
+        
+        <nav class="nav-menu">
+            <a routerLink="/dashboard" routerLinkActive="active" class="nav-item">
+                <i class="fa-solid fa-chart-pie"></i> Overview
+            </a>
+            <a routerLink="/scrum" routerLinkActive="active" class="nav-item">
+                <i class="fa-solid fa-users-viewfinder"></i> Daily Scrum
+            </a>
+            <a routerLink="/tasks" routerLinkActive="active" class="nav-item">
+                <i class="fa-solid fa-list-check"></i> My Tasks
+            </a>
+            <a routerLink="/weekly" routerLinkActive="active" class="nav-item">
+                <i class="fa-solid fa-calendar-week"></i> Weekly Plan
+            </a>
+            
+            <div class="nav-label">Management</div>
+            <a routerLink="/projects" routerLinkActive="active" class="nav-item">
+                <i class="fa-solid fa-folder"></i> Projects
+            </a>
+            <a routerLink="/reports" routerLinkActive="active" class="nav-item">
+                <i class="fa-solid fa-file-invoice"></i> Reports
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p-avatar 
+                [label]="userInitials" 
+                shape="circle" 
+                styleClass="footer-avatar"
+                [style]="{'background-color': '#e0e7ff', 'color': '#4338ca'}">
+            </p-avatar>
+            
+            <div class="footer-info">
+                <span class="footer-name" [title]="userName">{{ userName }}</span>
+                <span class="footer-role">Admin</span>
+            </div>
+
+            <button class="footer-logout" (click)="logout()" title="Sign Out">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+        </div>
     </aside>
 
-    <p-drawer [(visible)]="mobileDrawerVisible" styleClass="glass-drawer" [modal]="true">
-        <ng-container *ngTemplateOutlet="navContent"></ng-container>
-    </p-drawer>
-
-    <ng-template #navContent>
-        <div class="nav-inner">
-            <div class="nav-brand">
-                <div class="logo-box">
-                    <i class="pi pi-box"></i>
-                </div>
-                <span class="brand-text">BSB Manager</span>
-            </div>
-
-            <nav class="nav-list">
-                <span class="nav-category">Main</span>
-                <a routerLink="/dashboard" routerLinkActive="active-glass" class="nav-item" (click)="mobileDrawerVisible=false" pRipple>
-                    <i class="pi pi-chart-pie"></i>
-                    <span>Dashboard</span>
-                </a>
-                
-                <span class="nav-category">Workspace</span>
-                <a routerLink="/tracker" routerLinkActive="active-glass" class="nav-item" (click)="mobileDrawerVisible=false" pRipple>
-                    <i class="pi pi-list-check"></i>
-                    <span>Daily Scrum</span>
-                </a>
-                <a routerLink="/projects" routerLinkActive="active-glass" class="nav-item" (click)="mobileDrawerVisible=false" pRipple>
-                    <i class="pi pi-folder"></i>
-                    <span>Projects</span>
-                </a>
-                <a routerLink="/users" routerLinkActive="active-glass" class="nav-item" (click)="mobileDrawerVisible=false" pRipple>
-                    <i class="pi pi-users"></i>
-                    <span>Team</span>
-                </a>
-            </nav>
-
-            <div class="nav-footer">
-                <div class="user-bubble">
-                    <p-avatar icon="pi pi-user" shape="circle" styleClass="mini-avatar"></p-avatar>
-                    <div class="user-text">
-                        <span class="u-name">{{ name.split(' ')[0] }}</span>
-                        <span class="u-role">Scrum Master</span>
-                    </div>
-                </div>
-                <button class="logout-btn" (click)="logout()">
-                    <i class="pi pi-power-off"></i>
-                </button>
-            </div>
-        </div>
-    </ng-template>
-
-    <main class="main-content-card glass-panel">
-        <div class="scroll-container">
-            <router-outlet></router-outlet>
-        </div>
+    <main class="main-content">
+        <router-outlet></router-outlet>
     </main>
+
+    <nav class="bottom-nav">
+        <a routerLink="/dashboard" routerLinkActive="active" class="bn-item"><i class="fa-solid fa-chart-pie"></i></a>
+        <a routerLink="/scrum" routerLinkActive="active" class="bn-item"><i class="fa-solid fa-users-viewfinder"></i></a>
+        <a routerLink="/tasks" class="b-fab-container"><i class="fa-solid fa-plus"></i></a>
+        <a routerLink="/weekly" routerLinkActive="active" class="bn-item"><i class="fa-solid fa-calendar-week"></i></a>
+        <a routerLink="/projects" routerLinkActive="active" class="bn-item"><i class="fa-solid fa-folder"></i></a>
+    </nav>
 
 </div>

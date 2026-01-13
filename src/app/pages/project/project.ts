@@ -14,12 +14,13 @@ import { TagModule } from 'primeng/tag';
 import { ToastModule } from 'primeng/toast';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { ConfirmationService, MessageService } from 'primeng/api';
+import { AvatarModule } from 'primeng/avatar';
 
 @Component({
   selector: 'app-projects',
   standalone: true,
   imports: [
-    CommonModule, FormsModule, 
+    CommonModule, FormsModule, AvatarModule,
     TableModule, ButtonModule, DialogModule, 
     InputTextModule, TextareaModule, SelectModule, TagModule, 
     ToastModule, ConfirmDialogModule

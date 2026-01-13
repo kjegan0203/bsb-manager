@@ -2,58 +2,54 @@ import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MsalService } from '@azure/msal-angular';
 
-// PrimeNG Modules
-import { ButtonModule } from 'primeng/button';
-import { AvatarModule } from 'primeng/avatar';
-import { CardModule } from 'primeng/card';
-import { TableModule } from 'primeng/table'; // <--- Added for Task Summary
-import { TagModule } from 'primeng/tag';
-
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [
-    CommonModule, 
-    ButtonModule, 
-    AvatarModule, 
-    CardModule, 
-    TableModule,
-    TagModule
-  ],
+  imports: [CommonModule],
   templateUrl: './dashboard.html',
   styleUrls: ['./dashboard.css']
 })
 export class DashboardComponent implements OnInit {
   authService = inject(MsalService);
+  
   name: string = 'User';
   today: Date = new Date();
 
-  // Metrics
-  totalTasks = 24;
-  completedTasks = 18;
-  blockedTasks = 2;
+  // 1. Top Cards Metrics
+  metrics = {
+    activeTasks: 3,
+    blockers: 1,
+    lastWeek: 42,
+    monthTotal: 156
+  };
 
-  // Task Summary Data (Mock for now)
-  todaysTasks = [
-    { user: 'Alex Johnson', task: 'Fix Login API', status: 'Done', time: '4h' },
-    { user: 'Sarah Williams', task: 'Design Home Page', status: 'In Progress', time: '3h' },
-    { user: 'Mike Brown', task: 'Database Schema', status: 'Blocked', time: '1h' },
-    { user: 'Emily Davis', task: 'Unit Testing', status: 'Done', time: '6h' }
+  // 2. My In-Progress Tasks (Bottom List)
+  activeTasks = [
+    { 
+      title: 'Refactor Sidebar Navigation', 
+      project: 'BSB Manager', 
+      time: '4h', 
+      status: 'In Progress' 
+    },
+    { 
+      title: 'Database Schema Migration', 
+      project: 'Finance API', 
+      time: '2.5h', 
+      status: 'In Progress' 
+    },
+    { 
+      title: 'Fix Mobile Z-Index Issue', 
+      project: 'BSB Manager', 
+      time: '0.5h', 
+      status: 'Blocked' 
+    }
   ];
 
   ngOnInit(): void {
-    const activeAccount = this.authService.instance.getActiveAccount();
-    if (activeAccount) {
-      this.name = activeAccount.name || activeAccount.username;
-    }
-  }
-
-  getSeverity(status: string) {
-    switch (status) {
-      case 'Done': return 'success';
-      case 'In Progress': return 'info';
-      case 'Blocked': return 'danger';
-      default: return 'secondary';
+    // Get User Name from Azure AD
+    const account = this.authService.instance.getActiveAccount();
+    if (account && account.name) {
+      this.name = account.name.split(' ')[0]; // First name only
     }
   }
 }

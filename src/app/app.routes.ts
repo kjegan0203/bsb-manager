@@ -6,20 +6,53 @@ import { TrackerComponent } from './pages/tracker/tracker';
 import { MsalGuard } from '@azure/msal-angular';
 import { ProjectsComponent } from './pages/project/project';
 import { UsersComponent } from './pages/user/user';
+import { ScrumComponent } from './pages/scrum/scrum';
+import { TasksComponent } from './pages/task/task';
+import { WeeklyTaskComponent } from './pages/weeklytask/weeklytask';
 
 export const routes: Routes = [
-  { path: 'login', component: LoginComponent },
+  // A. Public Route
+  { 
+    path: 'login', 
+    component: LoginComponent 
+  },
+
+  // B. Protected App Routes
   { 
     path: '', 
-    component: MainLayoutComponent, // Layout wraps these pages
-    canActivate: [MsalGuard],
+    component: MainLayoutComponent,
+    canActivate: [MsalGuard], // Protects everything inside
     children: [
       { path: 'dashboard', component: DashboardComponent },
-      { path: 'tracker', component: TrackerComponent },
-      // placeholders for now
-      { path: 'projects', component: ProjectsComponent }, 
-      { path: 'users', component: UsersComponent },
+      { path: 'scrum', component: ScrumComponent },
+      { path: 'tasks', component: TasksComponent },
+      { path: 'weekly', component: WeeklyTaskComponent },
+      { path: 'projects', component: ProjectsComponent },
+      { path: 'reports', component: UsersComponent },
+      { path: 'users', component: UsersComponent }, // "Team" in menu
+
+      // Default redirect
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
     ]
   },
-  { path: '**', redirectTo: 'dashboard' }
+
+  // C. Fallback
+  { path: '**', redirectTo: 'login' }
 ];
+
+// export const routes: Routes = [
+//   { path: 'login', component: LoginComponent },
+//   { 
+//     path: '', 
+//     component: MainLayoutComponent, // Layout wraps these pages
+//     canActivate: [MsalGuard],
+//     children: [
+//       { path: 'dashboard', component: DashboardComponent },
+//       { path: 'tracker', component: TrackerComponent },
+//       // placeholders for now
+//       { path: 'projects', component: ProjectsComponent }, 
+//       { path: 'users', component: UsersComponent },
+//     ]
+//   },
+//   { path: '**', redirectTo: 'dashboard' }
+// ];

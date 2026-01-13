@@ -1,55 +1,60 @@
-/* src/styles.css */
-@import "primeicons/primeicons.css";
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-
+/* GLOBAL STYLES */
 :root {
-    --font-family: 'Plus Jakarta Sans', sans-serif;
+    --font-main: 'Plus Jakarta Sans', sans-serif;
+    --primary: #6366f1;       
+    --primary-glow: rgba(99, 102, 241, 0.4);
+    --text-main: #0f172a;
+    --text-muted: #64748b;
     
-    /* Premium Indigo-Violet Palette */
-    --primary-color: #4f46e5;       /* Indigo 600 */
-    --primary-soft: #e0e7ff;        /* Indigo 100 */
-    --accent-color: #8b5cf6;        /* Violet 500 */
-    
-    --text-main: #1e293b;           /* Slate 800 */
-    --text-muted: #64748b;          /* Slate 500 */
-    
-    /* Glassmorphism Variables */
-    --glass-bg: rgba(255, 255, 255, 0.75);
-    --glass-border: 1px solid rgba(255, 255, 255, 0.9);
-    --glass-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.05);
-    
-    /* Mesh Background Colors */
-    --mesh-1: #eef2ff;
-    --mesh-2: #e0e7ff;
-    --mesh-3: #f5f3ff;
+    /* Glass Vars */
+    --glass-bg: rgba(255, 255, 255, 0.65);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.6);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+    --glass-blur: blur(20px);
+    --radius: 20px;
 }
 
 body {
     margin: 0;
-    font-family: var(--font-family);
+    font-family: var(--font-main);
     color: var(--text-main);
-    background-color: #f8fafc;
-    
-    /* THE "AURORA" BACKGROUND */
-    background-image: 
-        radial-gradient(at 0% 0%, hsla(253,16%,7%,0) 0, transparent 50%), 
-        radial-gradient(at 10% 10%, rgba(99, 102, 241, 0.1) 0, transparent 40%), 
-        radial-gradient(at 90% 10%, rgba(236, 72, 153, 0.08) 0, transparent 40%),
-        radial-gradient(at 90% 90%, rgba(14, 165, 233, 0.08) 0, transparent 40%);
+    background: 
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0, transparent 50%), 
+        radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.15) 0, transparent 50%), 
+        radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.15) 0, transparent 50%),
+        #f8fafc;
     background-attachment: fixed;
-    height: 100vh;
+    background-size: cover;
 }
 
-/* GLOBAL GLASS UTILITY */
-.glass-panel {
+/* Utilities */
+.fade-in { animation: fadeIn 0.4s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; } }
+
+/* Tags */
+.tag { padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; white-space: nowrap; }
+.tag-active { background: #dcfce7; color: #166534; }
+.tag-plan { background: rgba(255,255,255,0.8); color: #475569; border: 1px solid #cbd5e1; }
+.tag-blocked { background: #fee2e2; color: #991b1b; }
+.tag-done { background: #dcfce7; color: #166534; }
+.tag-prog { background: #e0f2fe; color: #0369a1; }
+
+/* Global Card */
+.card { 
     background: var(--glass-bg);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: var(--glass-blur);
     border: var(--glass-border);
+    border-radius: var(--radius);
+    padding: 1.5rem; 
     box-shadow: var(--glass-shadow);
-    border-radius: 24px;
+    margin-bottom: 1.5rem;
 }
 
-/* PrimeNG Overrides */
-.p-component { font-family: var(--font-family) !important; }
-.p-button { border-radius: 12px !important; font-weight: 600 !important; letter-spacing: -0.3px; }
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.2); border-radius: 10px; }
+
+
+    .app-header { margin-bottom: 1.5rem; }
+    .page-title { margin: 0; font-size: 1.5rem; font-weight: 800; color: #0f172a; }
+    .sub-title { color: #64748b; font-size: 0.9rem; }

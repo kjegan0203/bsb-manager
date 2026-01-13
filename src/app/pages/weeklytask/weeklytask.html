@@ -1,0 +1,178 @@
+<div class="week-container">
+
+  <div class="app-header">
+    <h2 class="page-title">Weekly Sprint Overview</h2>
+  </div>
+
+  <div class="week-header">
+    <div style="display: flex; gap: 10px; align-items: center;">
+      <p-button icon="pi pi-chevron-left" [text]="true" [rounded]="true" (onClick)="prevWeek()"></p-button>
+      
+      <div style="text-align: center;">
+        <div class="week-title">
+            {{ currentWeekStart() | date:'MMM d' }} - {{ weekDays()[6] | date:'MMM d' }}
+        </div>
+        <a (click)="jumpToToday()" class="jump-link">
+            Jump to Today
+        </a>
+      </div>
+
+      <p-button icon="pi pi-chevron-right" [text]="true" [rounded]="true" (onClick)="nextWeek()"></p-button>
+    </div>
+
+    <p-button label="Add Task" icon="pi pi-plus" (onClick)="openAddTask()"></p-button>
+  </div>
+
+
+  <div class="week-grid">
+  <div *ngFor="let day of weekDays()" 
+       class="day-column" 
+       [class.today]="isToday(day)"
+       [class.weekend]="isWeekend(day)" 
+       [class.holiday]="isHoliday(day)">
+
+    <div class="day-header">
+      <div>
+          <div class="day-name">
+              {{ day | date:'EEEE' }}
+              
+              <span *ngIf="isHoliday(day)" class="holiday-badge">
+                  <i class="pi pi-gift" style="font-size: 0.6rem"></i> Holiday
+              </span>
+              
+              <span *ngIf="isWeekend(day) && !isHoliday(day)" class="weekend-badge">OFF</span>
+          </div>
+          <div style="font-size: 0.8rem; opacity: 0.8;">{{ day | date:'mediumDate' }}</div>
+      </div>
+      
+      <p-button icon="pi pi-plus" 
+                [text]="true" 
+                [rounded]="true" 
+                size="small" 
+                (onClick)="openAddTask(day)"
+                [style]="{'opacity': (isWeekend(day) || isHoliday(day)) ? '0.5' : '1'}">
+      </p-button>
+    </div>
+
+    <div class="day-body">
+      
+      <div *ngIf="isHoliday(day) && getTasksForDay(day).length === 0" class="relax-message" style="color: #be123c;">
+          <i class="pi pi-sparkles relax-icon"></i>
+          <span>Enjoy the Holiday!</span>
+      </div>
+
+      <div *ngIf="isWeekend(day) && !isHoliday(day) && getTasksForDay(day).length === 0" class="relax-message">
+          <i class="pi pi-coffee relax-icon"></i>
+          <span>No tasks. Recharge!</span>
+      </div>
+
+      <div *ngFor="let task of getTasksForDay(day)" class="mini-task">
+          <div class="mini-task-title">{{ task.title }}</div>
+          <div style="display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 5px;">
+               <p-badge [value]="task.project" severity="info" styleClass="text-[10px]"></p-badge>
+               <span class="sp-badge">{{ task.storyPoints }} SP</span>
+          </div>
+          <div class="status-row">
+              <i class="pi pi-circle-fill" 
+                 style="font-size: 0.6rem;"
+                 [style.color]="task.status === 'Completed' ? '#22c55e' : (task.status === 'In Progress' ? '#3b82f6' : '#fbbf24')">
+              </i>
+              {{ task.status }}
+          </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div>
+
+<p-dialog 
+    [(visible)]="displayDialog" 
+    header="Add New Task" 
+    [modal]="true" 
+    [draggable]="false"
+    [blockScroll]="true"
+    [style]="{width: '90vw', maxWidth: '500px'}" 
+    appendTo="body">
+
+    <div style="padding-top: 10px;">
+        
+        <div class="form-group">
+            <label class="form-label">Task Title</label>
+            <input pInputText [(ngModel)]="taskForm.title" class="w-full" placeholder="Enter task title..." />
+        </div>
+
+        <div class="form-row-responsive">
+            
+            <div class="form-group flex-item">
+                <label class="form-label">Task Date</label>
+                <p-datepicker 
+                    [(ngModel)]="taskForm.date" 
+                    dateFormat="dd/mm/yy" 
+                    [showIcon]="true" 
+                    styleClass="w-full"
+                    [inputStyle]="{'width':'100%'}"
+                    appendTo="body">
+                </p-datepicker>
+            </div>
+
+            <div class="form-group flex-item">
+                <label class="form-label">Story Points</label>
+                <p-inputnumber 
+                    [(ngModel)]="taskForm.storyPoints" 
+                    [showButtons]="true" 
+                    [min]="0" 
+                    [max]="20" 
+                    class="w-full"
+                    styleClass="w-full"
+                    [inputStyle]="{'width': '100%'}">
+                </p-inputnumber>
+            </div>
+        </div>
+
+        <div class="form-row-responsive">
+             <div class="form-group flex-item">
+                <label class="form-label">Project</label>
+                <p-select 
+                    [options]="projects" 
+                    [(ngModel)]="taskForm.project" 
+                    optionLabel="label" 
+                    optionValue="value" 
+                    placeholder="Select Project"
+                    styleClass="w-full"
+                    appendTo="body">
+                </p-select>
+            </div>
+
+            <div class="form-group flex-item">
+                <label class="form-label">Status</label>
+                <p-select 
+                    [options]="statusOptions" 
+                    [(ngModel)]="taskForm.status" 
+                    optionLabel="label" 
+                    optionValue="value" 
+                    styleClass="w-full"
+                    appendTo="body">
+                </p-select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Task Details</label>
+            <textarea 
+                [(ngModel)]="taskForm.details" 
+                rows="3" 
+                pTextarea 
+                class="w-full"
+                placeholder="Enter description...">
+            </textarea>
+        </div>
+
+        <div class="dialog-footer">
+            <p-button label="Cancel" (onClick)="displayDialog=false" [text]="true" severity="secondary"></p-button>
+            <p-button label="Save Task" (onClick)="saveTask()" icon="pi pi-check"></p-button>
+        </div>
+
+    </div>
+
+</p-dialog>

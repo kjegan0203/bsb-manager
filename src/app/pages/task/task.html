@@ -1,0 +1,122 @@
+<div class="screen-container">
+  <div class="app-header">
+    <h2 class="page-title">My Tasks</h2>
+  </div>
+
+  <div class="top-bar">
+    <div style="display: flex; gap: 10px; align-items: center;">
+      <span style="font-weight: bold; color: #334155;">Tasks For:</span>
+      <p-datepicker [(ngModel)]="selectedDate" dateFormat="dd/mm/yy" [showIcon]="true"></p-datepicker>
+    </div>
+    <p-button label="New Task" icon="pi pi-plus" (onClick)="openEditDialog()"></p-button>
+  </div>
+
+  <div class="task-grid">
+    <div *ngFor="let task of currentTasks()" 
+         class="task-card"
+         [class.locked]="isTaskLocked(task.date)">
+
+      <div style="display: flex; justify-content: space-between; align-items: start; gap: 10px;">
+        <h3 class="task-title">{{ task.title }}</h3>
+        <p-badge [value]="task.project" severity="info"></p-badge>
+      </div>
+
+      <div style="background: #f1f5f9; padding: 10px; border-radius: 6px;">
+        <span class="status-badge">Status</span>
+        <div style="font-weight: 500; color: #334155;">{{ task.status }}</div>
+        <div *ngIf="task.remarks" style="font-size: 0.85rem; font-style: italic; color: #64748b; margin-top: 5px;">
+           "{{ task.remarks }}"
+        </div>
+      </div>
+
+      <div class="action-row">
+        <span *ngIf="isTaskLocked(task.date)" style="color: #ef4444; font-weight: bold; font-size: 0.9rem; margin-right: auto;">
+           <i class="pi pi-lock"></i> Read Only
+        </span>
+        <ng-container *ngIf="!isTaskLocked(task.date)">
+           <p-button icon="pi pi-trash" severity="danger" [text]="true" [rounded]="true" (onClick)="confirmDelete(task)"></p-button>
+           <p-button icon="pi pi-file-edit" severity="secondary" [text]="true" [rounded]="true" (onClick)="openEditDialog(task)"></p-button>
+           <p-button label="Status" icon="pi pi-check-circle" size="small" (onClick)="openStatusDialog(task)"></p-button>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="currentTasks().length === 0" style="text-align: center; color: #94a3b8; margin-top: 3rem;">
+    No tasks found for this date.
+  </div>
+
+</div>
+
+<p-dialog 
+    [(visible)]="displayStatusDialog" 
+    header="Update Daily Status" 
+    [modal]="true" 
+    [draggable]="false"
+    [breakpoints]="{'960px': '75vw', '640px': '90vw'}"
+    [style]="{width: '400px'}">
+
+    <div style="padding-top: 10px;">
+        <div class="form-group">
+            <label class="form-label">Status</label>
+            <p-select 
+                [options]="statusOptions" 
+                [(ngModel)]="statusForm.status" 
+                optionLabel="label" 
+                optionValue="value" 
+                [style]="{'width':'100%'}" 
+                appendTo="body">
+            </p-select>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Remarks</label>
+            <textarea 
+                [(ngModel)]="statusForm.remarks" 
+                rows="3"
+                pTextarea  
+                [style]="{'width':'100%', 'resize':'vertical'}"
+                placeholder="Enter notes...">
+            </textarea>
+        </div>
+
+        <div class="dialog-footer">
+            <p-button label="Cancel" (onClick)="displayStatusDialog=false" [text]="true" severity="secondary"></p-button>
+            <p-button label="Save" (onClick)="saveStatus()" icon="pi pi-check"></p-button>
+        </div>
+    </div>
+</p-dialog>
+
+<p-dialog 
+    [(visible)]="displayEditDialog" 
+    [header]="isNewTask ? 'Create New Task' : 'Edit Task'" 
+    [modal]="true" 
+    [draggable]="false"
+    [breakpoints]="{'960px': '75vw', '640px': '90vw'}"
+    [style]="{width: '400px'}">
+
+    <div style="padding-top: 10px;">
+        <div class="form-group">
+            <label class="form-label">Task Title</label>
+            <input pInputText [(ngModel)]="editTask.title" style="width: 100%; padding: 0.7rem; border: 1px solid #d1d5db; border-radius: 6px;" />
+        </div>
+        <div class="form-group">
+            <label class="form-label">Project</label>
+            <p-select 
+                [options]="projects" 
+                [(ngModel)]="editTask.project" 
+                optionLabel="label" 
+                optionValue="value" 
+                [style]="{'width':'100%'}" 
+                appendTo="body">
+            </p-select>
+        </div>
+
+        <div class="dialog-footer">
+            <p-button label="Cancel" (onClick)="displayEditDialog=false" [text]="true" severity="secondary"></p-button>
+            <p-button label="Save Task" (onClick)="saveTask()" icon="pi pi-check"></p-button>
+        </div>
+    </div>
+</p-dialog>
+
+<p-confirmdialog></p-confirmdialog>
