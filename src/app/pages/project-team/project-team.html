@@ -1,0 +1,166 @@
+<div style="padding: 1.5rem; max-width: 1200px; margin: 0 auto;">
+  
+  <div style="margin-bottom: 2rem;">
+    <h2 style="margin: 0; font-size: 1.75rem; color: #0f172a;">Administration</h2>
+    <p style="color: #64748b; margin: 0.5rem 0 0 0;">Manage project definitions and team access rights.</p>
+  </div>
+
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+
+  <p-tabs value="projects">
+    
+    <p-tablist>
+        <p-tab value="projects"><i class="pi pi-briefcase" style="margin-right: 8px;"></i> Projects</p-tab>
+        <p-tab value="members"><i class="pi pi-users" style="margin-right: 8px;"></i> Team Members</p-tab>
+    </p-tablist>
+
+    <p-tabpanels>
+        
+        <p-tabpanel value="projects">
+            
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 1rem;">
+                <p-button label="New Project" icon="pi pi-plus" (onClick)="openAddProject()"></p-button>
+            </div>
+
+            <p-table 
+                [value]="projects()" 
+                [loading]="loading()"
+                [tableStyle]="{ 'min-width': '40rem' }" 
+                styleClass="p-datatable-gridlines">
+                
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th style="width: 50%">Project Name</th>
+                        <th style="width: 20%">Abbreviation</th>
+                        <th style="width: 20%; text-align: center;">Actions</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-project>
+                    <tr>
+                        <td style="font-weight: 600; color: #1e293b;">{{ project.name }}</td>
+                        <td><p-tag [value]="project.abbr" severity="info"></p-tag></td>
+                        <td style="text-align: center;">
+                            <p-button icon="pi pi-pencil" [text]="true" severity="secondary" size="small" (onClick)="openEditProject(project)"></p-button>
+                            <p-button icon="pi pi-trash" [text]="true" severity="danger" size="small" (onClick)="deleteProject(project.id)"></p-button>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <tr><td colspan="4" class="text-center p-4">No projects defined yet.</td></tr>
+                </ng-template>
+            </p-table>
+        </p-tabpanel>
+
+        <p-tabpanel value="members">
+            
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 1rem;">
+                <p-button label="Add Member" icon="pi pi-user-plus" severity="success" (onClick)="openAddMember()"></p-button>
+            </div>
+
+            <p-table 
+                [value]="teamMembers()" 
+                [loading]="loading()"
+                [tableStyle]="{ 'min-width': '50rem' }">
+                
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th style="width: 35%">User</th>
+                        <th style="width: 20%">Role</th>
+                        <th style="width: 35%">Assigned Projects</th>
+                        <th style="width: 10%; text-align: center;">Actions</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-member>
+                    <tr>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                <div style="width: 32px; height: 32px; background: #f1f5f9; border-radius: 50%; display: grid; place-items: center; color: #64748b;">
+                                    <i class="pi pi-user"></i>
+                                </div>
+                                <span style="font-weight: 500;">{{ member.email }}</span>
+                            </div>
+                        </td>
+                        <td>
+                            <span [style.color]="member.role === 'Manager' ? '#2563eb' : '#475569'" 
+                                  [style.fontWeight]="member.role === 'Manager' ? '700' : '400'">
+                                {{ member.role }}
+                            </span>
+                        </td>
+                        <td>
+                            <div style="display: flex; gap: 5px; flex-wrap: wrap;">
+                                <ng-container *ngFor="let pid of member.assignedProjectIds">
+                                    <span *ngIf="getProjectAbbrs([pid]) as abbr" 
+                                          style="background: #eef2ff; color: #4338ca; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; border: 1px solid #c7d2fe; font-weight: 600;">
+                                        {{ abbr }}
+                                    </span>
+                                </ng-container>
+                                <span *ngIf="member.assignedProjectIds.length === 0" style="color: #cbd5e1; font-style: italic;">No Access</span>
+                            </div>
+                        </td>
+                        <td style="text-align: center;">
+                            <p-button icon="pi pi-pencil" [text]="true" severity="secondary" size="small" (onClick)="openEditMember(member)"></p-button>
+                            <p-button icon="pi pi-trash" [text]="true" severity="danger" size="small" (onClick)="deleteMember(member.id)"></p-button>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </p-tabpanel>
+    
+    </p-tabpanels>
+  </p-tabs>
+</div>
+
+<p-dialog 
+    [header]="isEditMode ? 'Edit Project' : 'New Project'" 
+    [(visible)]="displayProjectDialog" 
+    [modal]="true" 
+    [style]="{ width: '400px' }" 
+    [draggable]="false" 
+    [resizable]="false">
+    
+    <div style="padding-top: 10px;">
+        <div class="form-field">
+            <label>Project Name</label>
+            <input pInputText [(ngModel)]="projectForm.name" style="width: 100%" placeholder="e.g. BSB Manager" />
+        </div>
+        <div class="form-field">
+            <label>Abbreviation</label>
+            <input pInputText [(ngModel)]="projectForm.abbr" style="width: 100%" placeholder="e.g. BSB" maxlength="6" />
+        </div>
+    </div>
+    
+    <ng-template pTemplate="footer">
+        <p-button label="Cancel" (onClick)="displayProjectDialog = false" [text]="true" severity="secondary"></p-button>
+        <p-button [label]="isEditMode ? 'Update' : 'Create'" (onClick)="saveProject()" icon="pi pi-check" [loading]="loading()"></p-button>
+    </ng-template>
+</p-dialog>
+
+<p-dialog 
+    [header]="isEditMode ? 'Edit Member' : 'Add Team Member'" 
+    [(visible)]="displayMemberDialog" 
+    [modal]="true" 
+    [style]="{ width: '450px' }" 
+    [draggable]="false" 
+    [resizable]="false">
+    
+    <div style="padding-top: 10px;">
+        <div class="form-field">
+            <label>Email Address</label>
+            <input pInputText [(ngModel)]="memberForm.email" style="width: 100%" placeholder="user@company.com" />
+        </div>
+        <div class="form-field">
+            <label>Role</label>
+            <p-select [options]="roles" [(ngModel)]="memberForm.role" optionLabel="label" optionValue="value" [style]="{'width':'100%'}" appendTo="body"></p-select>
+        </div>
+        <div class="form-field">
+            <label>Assigned Projects</label>
+            <p-multiSelect [options]="projectOptions()" [(ngModel)]="memberForm.assignedProjectIds" optionLabel="label" optionValue="value" placeholder="Select allowed projects" [style]="{'width':'100%'}" display="chip" appendTo="body"></p-multiSelect>
+        </div>
+    </div>
+
+    <ng-template pTemplate="footer">
+        <p-button label="Cancel" (onClick)="displayMemberDialog = false" [text]="true" severity="secondary"></p-button>
+        <p-button [label]="isEditMode ? 'Update' : 'Add Member'" (onClick)="saveMember()" severity="success" icon="pi pi-check" [loading]="loading()"></p-button>
+    </ng-template>
+</p-dialog>

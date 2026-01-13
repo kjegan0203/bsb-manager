@@ -9,6 +9,7 @@ import { UsersComponent } from './pages/user/user';
 import { ScrumComponent } from './pages/scrum/scrum';
 import { TasksComponent } from './pages/task/task';
 import { WeeklyTaskComponent } from './pages/weeklytask/weeklytask';
+import { ProjectTeamComponent } from './pages/project-team/project-team';
 
 export const routes: Routes = [
   // A. Public Route
@@ -27,7 +28,7 @@ export const routes: Routes = [
       { path: 'scrum', component: ScrumComponent },
       { path: 'tasks', component: TasksComponent },
       { path: 'weekly', component: WeeklyTaskComponent },
-      { path: 'projects', component: ProjectsComponent },
+      { path: 'admin', component: ProjectTeamComponent },
       { path: 'reports', component: UsersComponent },
       { path: 'users', component: UsersComponent }, // "Team" in menu
 
